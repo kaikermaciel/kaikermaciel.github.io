@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { fotos } from "@/content/midia";
 import { festaDaUrl, festaDoDia, type Festa } from "@/content/festas";
+import { certificados } from "@/content/certificados";
 import { perfil } from "@/content/perfil";
 import { artigo, projetos, secundarios, type ProjetoId } from "@/content/projetos";
 import { Dialog } from "@/components/ui/Dialog";
@@ -110,6 +111,7 @@ export function Desk() {
       rorschach: { k: "rorschach" },
       fotos: { k: "fotos" },
       fichas: { k: "fichas" },
+      certificados: { k: "fichas" },
     };
     const destino: Painel | undefined = proj ? { k: "projeto", id: proj.id } : mapa[alvo];
     if (!destino) return;
@@ -349,10 +351,10 @@ export function Desk() {
             <li className={s.li}>
               <DeskItem
                 {...common("fichas")}
-                hint={`Fichário com ${secundarios.length} projetos secundários. Pressione Enter para abrir.`}
+                hint={`Fichário com ${secundarios.length} projetos secundários e ${certificados.length} certificados. Pressione Enter para abrir.`}
                 onActivate={() => setPainel({ k: "fichas" })}
               >
-                <FichaStack total={secundarios.length} />
+                <FichaStack total={secundarios.length} certificados={certificados.length} />
               </DeskItem>
             </li>
 

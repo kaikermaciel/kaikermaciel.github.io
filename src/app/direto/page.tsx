@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { certificados } from "@/content/certificados";
 import { perfil } from "@/content/perfil";
 import { artigo, projetos, secundarios } from "@/content/projetos";
 import s from "./direto.module.css";
@@ -108,6 +109,29 @@ export default function Direto() {
               <a href={d.repo} target="_blank" rel="noopener noreferrer">
                 código
               </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="certificados">
+        <h2 id="certificados" className={s.h2}>
+          Certificados
+        </h2>
+        <ul className={s.list}>
+          {certificados.map((c) => (
+            <li key={c.titulo}>
+              <strong>{c.titulo}</strong>, {c.emissor} ({c.emitido})
+              {c.url ? (
+                <>
+                  {" "}
+                  <a href={c.url} target="_blank" rel="noopener noreferrer">
+                    credencial
+                  </a>
+                </>
+              ) : (
+                c.credencial && <> · credencial {c.credencial}</>
+              )}
             </li>
           ))}
         </ul>

@@ -1,0 +1,144 @@
+.secao {
+  margin-top: var(--s-7);
+  padding-top: var(--s-5);
+  border-top: 2px dashed var(--c-desk-shade);
+}
+
+/* mesma família do título "fichário", um degrau menor (é uma seção dele) */
+.title {
+  margin: 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-2xl);
+  line-height: 1;
+}
+
+.sub {
+  margin: var(--s-1) 0 var(--s-5);
+  font-family: var(--f-hand);
+  font-size: var(--t-xl);
+  line-height: 1;
+  color: var(--c-red);
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s-5);
+}
+
+@media (min-width: 768px) {
+  .lista {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* papel de diploma: moldura dupla e um selo no canto */
+.diploma {
+  position: relative;
+  padding: var(--s-5) var(--s-5) var(--s-5);
+  padding-right: var(--s-8);
+  background: var(--c-paper);
+  border: 1px solid var(--c-paper-old);
+  outline: 2px solid var(--c-ink);
+  outline-offset: -8px;
+  box-shadow: var(--sh-rest), inset 0 0 0 10px var(--c-paper), inset 0 0 0 11px var(--c-ink-soft);
+  font-size: var(--t-sm);
+}
+
+.diploma:nth-child(odd) {
+  transform: rotate(-0.7deg);
+}
+
+.diploma:nth-child(even) {
+  transform: rotate(0.8deg);
+}
+
+.emissor {
+  margin: 0;
+  font-size: var(--t-xs);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--c-ink-soft);
+}
+
+.nome {
+  margin: var(--s-2) 0 var(--s-3);
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-xl);
+  line-height: 1.1;
+}
+
+.meta {
+  margin: 0;
+  color: var(--c-ink-soft);
+  font-size: var(--t-xs);
+}
+
+.competencias {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-xs);
+  line-height: 1.5;
+}
+
+/* cada competência inteira numa linha (só quebra por dentro se não couber sozinha) */
+.competencia {
+  display: inline-block;
+}
+
+.credencial {
+  margin: var(--s-3) 0 0;
+  font-size: var(--t-xs);
+  color: var(--c-ink-soft);
+  overflow-wrap: anywhere;
+}
+
+.credencial code {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.625rem; /* os 32 caracteres cabem numa linha até no celular */
+  color: var(--c-ink);
+  word-break: break-all; /* quebra o código por igual, sem sobrar um caractere sozinho */
+}
+
+.credencial a {
+  color: var(--c-red);
+  font-weight: 700;
+}
+
+/* selo: roseta com fitas */
+.selo {
+  position: absolute;
+  right: var(--s-4);
+  bottom: var(--s-4);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--c-red) 0 52%, color-mix(in srgb, var(--c-red) 80%, var(--c-ink)) 53% 60%, var(--c-red) 61%);
+  box-shadow: 0 0 0 3px var(--c-paper), 0 0 0 4px var(--c-red);
+}
+
+.selo::before,
+.selo::after {
+  content: "";
+  position: absolute;
+  top: 70%;
+  width: 12px;
+  height: 22px;
+  background: var(--c-red);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+  z-index: -1;
+}
+
+.selo::before {
+  left: 6px;
+  transform: rotate(18deg);
+}
+
+.selo::after {
+  right: 6px;
+  transform: rotate(-18deg);
+}

@@ -5,6 +5,7 @@ import { useState } from "react";
 import { fotos } from "@/content/midia";
 import { secundarios } from "@/content/projetos";
 import { AntesDepois } from "./AntesDepois";
+import { CertificadosSecao } from "./Certificados";
 import s from "./Paginas.module.css";
 
 /* ---------------- Fotos ---------------- */
@@ -76,6 +77,7 @@ export function Fichas() {
           </li>
         ))}
       </ul>
+      <CertificadosSecao />
     </article>
   );
 }

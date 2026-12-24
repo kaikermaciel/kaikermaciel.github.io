@@ -43,6 +43,14 @@
 }
 
 /* ---------- Fichário ---------- */
+.pageTitle {
+  margin: 0 0 var(--s-5);
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-size: var(--t-3xl);
+  line-height: 1;
+}
+
 .fichario {
   margin-top: calc(-1 * var(--s-6));
   padding: var(--s-6) var(--s-5);

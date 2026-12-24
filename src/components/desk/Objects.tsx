@@ -220,7 +220,7 @@ export function Controller({ open, psn }: { open: boolean; psn: string }) {
 }
 
 /* ---------- Fichas (projetos secundários + artigo) ---------- */
-export function FichaStack({ total }: { total: number }) {
+export function FichaStack({ total, certificados }: { total: number; certificados: number }) {
   return (
     <span className={s.fichas}>
       <span className={s.ficha} aria-hidden="true" />
@@ -229,6 +229,7 @@ export function FichaStack({ total }: { total: number }) {
         <span className={s.fichaTitle}>fichário</span>
         <span className={s.fichaLine}>+ {total} coisas que eu fiz</span>
         <span className={s.fichaLine}>(bots, grafos e um freela)</span>
+        <span className={s.fichaLine}>+ {certificados} certificados</span>
       </span>
     </span>
   );
