@@ -31,6 +31,7 @@ const archivo = Archivo({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://kaikermaciel.io"),
   title: "Kaike Maciel — a mesa",
   description:
     "Portfólio de Kaike Maciel, Assistente de IA na ClearIT. Pode mexer em tudo.",
