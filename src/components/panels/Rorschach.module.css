@@ -1,0 +1,123 @@
+.chart {
+  margin-top: calc(-1 * var(--s-6));
+  padding: var(--s-6) var(--s-5);
+  background:
+    linear-gradient(90deg, transparent 0 var(--s-7), rgba(179, 38, 30, 0.35) var(--s-7) calc(var(--s-7) + 1px), transparent 0),
+    repeating-linear-gradient(transparent 0 27px, rgba(31, 58, 147, 0.14) 27px 28px),
+    var(--c-chart);
+  border-top: var(--s-4) solid var(--c-manila);
+  border-radius: var(--r-sm);
+  color: var(--c-ink);
+}
+
+@media (min-width: 768px) {
+  .chart {
+    padding: var(--s-7) var(--s-8);
+  }
+}
+
+.meta {
+  margin: 0;
+  font-size: var(--t-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--c-stamp);
+}
+
+.title {
+  margin: var(--s-1) 0 0;
+  font-family: var(--f-display);
+  font-weight: 400;
+  font-style: italic;
+  font-size: var(--t-3xl);
+  line-height: 1;
+}
+
+.instr {
+  margin: var(--s-2) 0 0;
+  font-family: var(--f-hand);
+  font-size: var(--t-lg);
+  color: var(--c-bic);
+}
+
+.blot {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  margin: var(--s-5) auto;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.choices {
+  border: none;
+  padding: 0;
+  margin: 0 0 var(--s-4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.legend {
+  width: 100%;
+  margin-bottom: var(--s-2);
+  font-family: var(--f-hand);
+  font-size: var(--t-xl);
+  color: var(--c-bic);
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-4);
+  border: 2px solid var(--c-bic);
+  border-radius: var(--r-round);
+  color: var(--c-bic);
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  background: var(--c-bic);
+  color: var(--c-chart);
+}
+
+.choice:has(input:focus-visible) {
+  box-shadow: var(--focus);
+}
+
+.choice input {
+  accent-color: var(--c-stamp);
+}
+
+.note {
+  padding: var(--s-4);
+  border-left: 4px solid var(--c-stamp);
+  background: rgba(217, 196, 154, 0.35);
+}
+
+.noteLabel {
+  margin: 0;
+  font-size: var(--t-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--c-stamp);
+}
+
+.noteText {
+  margin: var(--s-1) 0 var(--s-3);
+  font-family: var(--f-hand);
+  font-size: var(--t-xl);
+  line-height: 1.15;
+  color: var(--c-bic);
+}
+
+.go {
+  border: none;
+  background: var(--c-stamp);
+  color: var(--c-chart);
+  padding: var(--s-1) var(--s-4);
+  border-radius: var(--r-round);
+  cursor: pointer;
+}

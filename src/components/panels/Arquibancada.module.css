@@ -1,0 +1,103 @@
+.stands {
+  margin-top: calc(-1 * var(--s-6));
+  display: grid;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  min-height: 460px;
+}
+
+@media (min-width: 768px) {
+  .stands {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- Caprichoso: azul e branco, estrela ---------- */
+.capri {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--s-7) var(--s-5) var(--s-6);
+  background:
+    radial-gradient(circle at 70% 25%, rgba(255, 255, 255, 0.14), transparent 45%),
+    linear-gradient(160deg, var(--c-capri), var(--c-capri-deep));
+  color: var(--c-white);
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  top: var(--s-6);
+  right: var(--s-5);
+  width: 42%;
+  max-width: 200px;
+  color: var(--c-white);
+  transform: rotate(-12deg);
+  filter: drop-shadow(0 0 24px rgba(255, 255, 255, 0.35));
+}
+
+.ctx,
+.ctxDark {
+  margin: 0;
+  font-size: var(--t-xs);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.name,
+.nameDark {
+  margin: var(--s-1) 0 0;
+  font-family: var(--f-riso);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: clamp(2rem, 3.6vw, 3.2rem);
+  line-height: 0.95;
+  overflow-wrap: break-word;
+}
+
+.hand,
+.handDark {
+  margin: var(--s-3) 0 0;
+  font-family: var(--f-hand);
+  font-size: var(--t-2xl);
+  line-height: 1;
+}
+
+.colors,
+.colorsDark {
+  margin: var(--s-2) 0 0;
+  font-size: var(--t-sm);
+}
+
+/* ---------- Fluminense: listras grená, branco e verde ---------- */
+.flu {
+  display: flex;
+  align-items: flex-end;
+  padding: var(--s-7) var(--s-5) var(--s-6);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-flu-grena) 0 18%,
+    var(--c-white) 18% 22%,
+    var(--c-flu-verde) 22% 40%,
+    var(--c-white) 40% 44%
+  );
+}
+
+/* etiqueta de papel por cima das listras, para o texto ter contraste */
+.label {
+  padding: var(--s-4) var(--s-5);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  box-shadow: var(--sh-lift);
+  transform: rotate(-2deg);
+}
+
+.nameDark {
+  color: var(--c-flu-grena);
+  font-size: clamp(1.75rem, 2.8vw, 2.6rem);
+}
+
+.handDark {
+  color: var(--c-flu-verde);
+}

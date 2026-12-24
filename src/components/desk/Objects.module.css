@@ -1,0 +1,619 @@
+/* Objetos da mesa. Medidas de "desenho" em em/% para escalar com a largura do item. */
+
+/* ---------- Pasta ---------- */
+.folder {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3.1;
+  --folder: #c9a56b;
+  --folder-dark: #a88648;
+}
+.folder[data-tone="b"] {
+  --folder: #b9c0a3;
+  --folder-dark: #8f9877;
+}
+.folder[data-tone="c"] {
+  --folder: #d4b7a0;
+  --folder-dark: #ae8d73;
+}
+/* pasta do artigo: papel de periódico, com clipe e brilho de destaque */
+.folder[data-tone="artigo"] {
+  --folder: #e6ebf4;
+  --folder-dark: #a9b8d6;
+}
+.folder[data-tone="artigo"] .folderBody {
+  background:
+    repeating-linear-gradient(transparent 0 22px, rgba(31, 58, 147, 0.1) 22px 23px),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.5), transparent 40%),
+    var(--folder);
+  box-shadow: 0 0 0 3px var(--c-yellow), 0 0 40px 6px rgba(255, 236, 179, 0.9);
+}
+.folder[data-tone="artigo"]::after {
+  content: "";
+  position: absolute;
+  top: 4%;
+  right: 14%;
+  width: 18px;
+  height: 52px;
+  border: 3px solid #8a8f98;
+  border-radius: 10px;
+  transform: rotate(8deg);
+}
+
+.folderTab {
+  position: absolute;
+  top: 0;
+  left: 8%;
+  height: 14%;
+  padding: 0 var(--s-4);
+  display: flex;
+  align-items: center;
+  background: var(--folder-dark);
+  border-radius: var(--r-md) var(--r-md) 0 0;
+  font-family: var(--f-mono);
+  font-size: var(--t-sm);
+  font-weight: 700;
+  color: var(--c-ink);
+}
+
+.folderBody {
+  position: absolute;
+  inset: 12% 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4) var(--s-5);
+  background:
+    linear-gradient(170deg, rgba(255, 255, 255, 0.18), transparent 40%),
+    var(--folder);
+  border-radius: var(--r-sm) var(--r-md) var(--r-md) var(--r-md);
+  border-top: 3px solid var(--folder-dark);
+}
+
+.folderCtx {
+  font-family: var(--f-mono);
+  font-size: var(--t-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--c-ink);
+}
+
+.folderName {
+  font-family: var(--f-display);
+  font-size: var(--t-2xl);
+  line-height: 1;
+  color: var(--c-ink);
+}
+
+.folderHand {
+  font-family: var(--f-hand);
+  font-size: var(--t-hand);
+  line-height: 1.1;
+  color: var(--c-red);
+}
+
+.folderHint {
+  margin-top: auto;
+  font-size: var(--t-xs);
+  color: var(--c-ink);
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+
+@media (hover: hover) {
+  button:hover .folderHint {
+    opacity: 1;
+  }
+}
+
+.stamp {
+  position: absolute;
+  right: 6%;
+  bottom: 14%;
+  padding: var(--s-1) var(--s-3);
+  border: 3px solid var(--c-red);
+  border-radius: var(--r-md);
+  color: var(--c-red);
+  font-family: var(--f-mono);
+  font-weight: 800;
+  font-size: var(--t-sm);
+  letter-spacing: 0.12em;
+  transform: rotate(-12deg);
+  mix-blend-mode: multiply;
+}
+
+/* ---------- Polaroids ---------- */
+.polaroids {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1.35;
+}
+
+.polaroid {
+  position: absolute;
+  inset: 0 12% 26% 0;
+  padding: 7% 7% 22%;
+  background: var(--c-paper);
+  box-shadow: var(--sh-rest);
+  transform: rotate(calc((var(--i) - 1) * 7deg)) translate(calc(var(--i) * 6%), calc(var(--i) * 3%));
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+@media (hover: hover) {
+  button:hover .polaroid {
+    transform: rotate(calc((var(--i) - 1) * 14deg)) translate(calc(var(--i) * 10%), calc(var(--i) * 2%));
+  }
+}
+
+.polaroidPic {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: linear-gradient(135deg, #3b3833, #6d665a 60%, #8c8170);
+}
+
+.developing {
+  margin: auto;
+  font-family: var(--f-hand);
+  font-size: var(--t-hand);
+  color: var(--c-paper);
+}
+
+.polaroidNote {
+  position: absolute;
+  left: 8%;
+  bottom: 0;
+  font-family: var(--f-hand);
+  font-size: var(--t-hand);
+  color: var(--c-ink);
+  transform: rotate(-3deg);
+}
+
+/* ---------- Cassete ---------- */
+.cassette {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.6 / 1;
+  background: var(--c-ink);
+  border-radius: var(--r-lg);
+  padding: 7%;
+}
+
+.cassetteLabel {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-2);
+  height: 34%;
+  padding: 0 var(--s-3);
+  background:
+    linear-gradient(var(--c-red) 0 18%, transparent 18%),
+    var(--c-paper);
+  border-radius: var(--r-sm);
+  padding-top: 4%;
+}
+
+.cassetteSide {
+  font-family: var(--f-riso);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: var(--t-md);
+  white-space: nowrap;
+  color: var(--c-ink);
+}
+
+.cassetteHand {
+  font-family: var(--f-hand);
+  font-size: var(--t-lg);
+  white-space: nowrap;
+  color: var(--c-ink);
+}
+
+.cassetteWindow {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  margin: 5% 14% 0;
+  height: 32%;
+  background: #3d3a35;
+  border-radius: var(--r-round);
+}
+
+.reel {
+  width: 26%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    conic-gradient(from 0deg, var(--c-paper-raw) 0 10%, transparent 10% 33%, var(--c-paper-raw) 33% 43%, transparent 43% 66%, var(--c-paper-raw) 66% 76%, transparent 76%),
+    #2a2825;
+  border: 3px solid var(--c-paper-raw);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  button:hover .reel {
+    animation: spin 1.6s linear infinite;
+  }
+}
+
+.cassetteFoot {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: 0;
+  height: 14%;
+  background: #33302c;
+  border-radius: var(--r-md) var(--r-md) 0 0;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- Flâmula ---------- */
+.flamula {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.5;
+}
+
+.flamulaPole {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5%;
+  background: linear-gradient(90deg, #8a6a3c, #c9a56b, #8a6a3c);
+  border-radius: var(--r-round);
+}
+
+.flamulaFlag {
+  position: absolute;
+  left: 4%;
+  top: 6%;
+  right: 0;
+  height: 76%;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding-left: 10%;
+  background: linear-gradient(170deg, var(--c-capri), var(--c-capri-deep));
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  color: var(--c-white);
+}
+
+.flamulaStar {
+  width: 24%;
+  flex: none;
+}
+
+.flamulaText {
+  font-family: var(--f-hand);
+  font-size: var(--t-lg);
+  transform: rotate(-4deg);
+}
+
+/* ---------- Cachecol ---------- */
+.cachecol {
+  position: relative;
+  display: block;
+  aspect-ratio: 4.2;
+}
+
+.cachecolBody {
+  position: absolute;
+  inset: 0 6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c-flu-grena) 0 16px,
+    var(--c-white) 16px 20px,
+    var(--c-flu-verde) 20px 36px,
+    var(--c-white) 36px 40px
+  );
+  border-radius: var(--r-sm);
+}
+
+/* franjas nas pontas */
+.cachecol::before,
+.cachecol::after {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  width: 7%;
+  background: repeating-linear-gradient(0deg, var(--c-flu-grena) 0 3px, transparent 3px 6px);
+}
+
+.cachecol::before {
+  left: 0;
+}
+
+.cachecol::after {
+  right: 0;
+}
+
+.cachecolText {
+  padding: 0 var(--s-2);
+  background: var(--c-white);
+  color: var(--c-flu-grena);
+  font-family: var(--f-riso);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-size: var(--t-sm);
+  letter-spacing: 0.12em;
+}
+
+/* ---------- Mancha de tinta ---------- */
+.mancha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.manchaBlot {
+  width: 56px;
+  height: 48px;
+  flex: none;
+  background: var(--c-bic);
+  border-radius: 46% 54% 60% 40% / 50% 40% 60% 50%;
+  transition: border-radius var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
+}
+
+@media (hover: hover) {
+  button:hover .manchaBlot {
+    border-radius: 60% 40% 38% 62% / 40% 62% 38% 60%;
+    transform: scale(1.12) rotate(8deg);
+  }
+}
+
+.manchaNote {
+  font-family: var(--f-hand);
+  font-size: var(--t-lg);
+  line-height: 1;
+  color: var(--c-bic);
+  white-space: nowrap;
+}
+
+/* ---------- Crachá ---------- */
+.badgeWrap {
+  position: relative;
+  display: block;
+  perspective: 900px;
+  padding-top: 26%;
+}
+
+.lanyard {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 14%;
+  height: 30%;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(90deg, var(--c-ink) 0 3px, var(--c-ink-soft) 3px 6px);
+}
+
+.badge {
+  position: relative;
+  display: block;
+  aspect-ratio: 0.68;
+  transform-style: preserve-3d;
+  transition: transform 700ms var(--ease-out);
+}
+
+.badge[data-flipped] {
+  transform: rotateY(180deg);
+}
+
+/* a face de trás só "existe" quando virada; troca no meio do giro (350ms) */
+.badgeBack {
+  visibility: hidden;
+  transition: visibility 0s linear 350ms;
+}
+
+.badge[data-flipped] .badgeBack {
+  visibility: visible;
+}
+
+.badge[data-flipped] .badgeFront {
+  visibility: hidden;
+  transition: visibility 0s linear 350ms;
+}
+
+.badgeFront,
+.badgeBack {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 10% 8%;
+  overflow: hidden;
+  background: var(--c-paper);
+  border-radius: var(--r-lg);
+  backface-visibility: hidden;
+  border: 1px solid var(--c-paper-old);
+}
+
+.badgeFront {
+  align-items: center;
+  text-align: center;
+  gap: var(--s-1);
+  background:
+    linear-gradient(var(--c-ink) 0 16%, transparent 16%),
+    var(--c-paper);
+}
+
+.badgeCo {
+  font-family: var(--f-mono);
+  font-weight: 800;
+  font-size: var(--t-sm);
+  letter-spacing: 0.1em;
+  color: var(--c-paper);
+  margin-top: -6%;
+}
+
+.badgePhoto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 58%;
+  aspect-ratio: 1;
+  margin: 6% 0 2%;
+  transform: rotate(-4deg);
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+}
+
+.badgeName {
+  font-family: var(--f-display);
+  font-size: var(--t-lg);
+  line-height: 1;
+}
+
+.badgeRole {
+  font-size: 0.625rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--c-ink-soft);
+}
+
+.badgeHint {
+  margin-top: auto;
+  font-family: var(--f-hand);
+  font-size: var(--t-lg);
+  color: var(--c-red);
+}
+
+.badgeBack {
+  transform: rotateY(180deg);
+  gap: 1px;
+  padding: 8% 7%;
+  font-size: 0.625rem;
+  line-height: 1.2;
+}
+
+.badgeBackTitle {
+  font-family: var(--f-hand);
+  font-size: var(--t-md);
+  line-height: 1;
+  color: var(--c-red);
+  margin-bottom: 2px;
+}
+
+.badgeItem::before {
+  content: "→ ";
+  color: var(--c-red);
+}
+
+/* ---------- Controle ---------- */
+.controllerWrap {
+  position: relative;
+  display: block;
+}
+
+.controller {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.bubble {
+  position: absolute;
+  bottom: 100%;
+  left: 10%;
+  margin-bottom: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-paper);
+  border: 2px solid var(--c-ink);
+  border-radius: var(--r-lg);
+  font-size: var(--t-sm);
+  white-space: nowrap;
+}
+
+.bubbleHand {
+  font-family: var(--f-hand);
+  font-size: var(--t-lg);
+  color: var(--c-red);
+}
+
+/* ---------- Fichas ---------- */
+.fichas {
+  position: relative;
+  display: block;
+  aspect-ratio: 1.55;
+}
+
+.ficha,
+.fichaTop {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--c-red) 0 0) 0 22% / 100% 2px no-repeat,
+    repeating-linear-gradient(transparent 0 22px, rgba(43, 75, 255, 0.18) 22px 23px),
+    var(--c-paper);
+  border-radius: var(--r-sm);
+}
+
+.ficha:nth-child(1) {
+  transform: rotate(-7deg) translate(-4%, 4%);
+}
+.ficha:nth-child(2) {
+  transform: rotate(4deg) translate(3%, 2%);
+}
+
+.fichaTop {
+  display: flex;
+  flex-direction: column;
+  padding: 6% 8%;
+}
+
+.fichaTitle {
+  font-family: var(--f-display);
+  font-size: var(--t-xl);
+  line-height: 1.1;
+  margin-bottom: var(--s-3);
+}
+
+.fichaLine {
+  font-family: var(--f-hand);
+  font-size: var(--t-lg);
+  line-height: 1.1;
+}
+
+/* ---------- Adesivo 95 ---------- */
+.sticker {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  background: var(--c-red);
+  border-radius: 50%;
+  border: 4px solid var(--c-paper);
+  transform: rotate(-8deg);
+}
+
+.stickerNum {
+  font-family: var(--f-riso);
+  font-stretch: 125%;
+  font-weight: 900;
+  font-style: italic;
+  font-size: var(--t-2xl);
+  color: var(--c-paper);
+}
+
+.stickerBolt {
+  position: absolute;
+  width: 34%;
+  right: -6%;
+  top: -8%;
+  color: var(--c-yellow);
+}

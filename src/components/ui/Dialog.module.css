@@ -1,0 +1,79 @@
+.dialog {
+  border: none;
+  padding: 0;
+  background: transparent;
+  max-width: min(920px, calc(100vw - var(--s-5)));
+  width: 100%;
+  max-height: calc(100dvh - var(--s-5));
+  overflow: visible;
+  color: var(--c-ink);
+}
+
+.dialog:focus-visible {
+  box-shadow: none;
+}
+
+.dialog::backdrop {
+  background: var(--c-scrim);
+  backdrop-filter: blur(1px);
+}
+
+/* A sala escurece, mas a luz da luminária fica acesa no centro. */
+.lamp::backdrop {
+  background:
+    radial-gradient(ellipse 60% 55% at 50% 40%, var(--c-light), transparent 70%),
+    var(--c-scrim);
+}
+
+.riso::backdrop {
+  background: var(--c-scrim);
+}
+
+.chart::backdrop {
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(31, 58, 147, 0.12) 27px 28px),
+    var(--c-scrim);
+}
+
+.inner {
+  position: relative;
+  max-height: calc(100dvh - var(--s-5));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: rise var(--dur-med) var(--ease-out);
+}
+
+.close {
+  position: sticky;
+  top: var(--s-3);
+  margin-left: auto;
+  margin-right: var(--s-3);
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  z-index: 5;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  border: none;
+  border-radius: var(--r-round);
+  padding: var(--s-1) var(--s-4);
+  font-family: var(--f-mono);
+  font-size: var(--t-sm);
+  cursor: pointer;
+}
+
+.close span {
+  font-size: var(--t-lg);
+  line-height: 1;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

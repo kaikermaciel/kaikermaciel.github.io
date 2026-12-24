@@ -1,0 +1,16 @@
+node_modules
+.next
+out
+*.tsbuildinfo
+next-env.d.ts
+.env*
+
+# originais das fotos (com metadados) — o site usa só public/fotos
+Portfolio-*/
+
+# arquivos-fonte pesados (logo original do Gemini etc.)
+originais/
+Portfolio-*.zip
+
+# ferramentas locais do assistente (não fazem parte do site)
+.claude/

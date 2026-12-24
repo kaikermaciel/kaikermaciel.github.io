@@ -1,0 +1,7 @@
+Pares antes/depois (5 a 7):
+  foto-01-antes.jpg  /  foto-01-depois.jpg
+  foto-02-antes.jpg  /  foto-02-depois.jpg ...
+
+Regras: mesmo tamanho em pixels e mesmo enquadramento nos dois arquivos;
+JPG, sRGB, lado maior 2000px, qualidade ~85, SEM metadados de localização (GPS).
+Registre cada par em src/content/midia.ts (campo `fotos`).

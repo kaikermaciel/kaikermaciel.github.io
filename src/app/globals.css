@@ -1,0 +1,155 @@
+/* ==========================================================
+   Design system mínimo — "A Mesa do Kaike"
+   Regra: componentes só usam estes tokens.
+   ========================================================== */
+:root {
+  /* — Mesa (base) — */
+  --c-desk: #d8cdb6;          /* superfície kraft */
+  --c-desk-shade: #c9bc9f;
+  --c-paper: #f6f1e6;         /* papel de objeto */
+  --c-paper-raw: #ede6d6;     /* papel cru */
+  --c-paper-old: #e4d9bf;
+  --c-ink: #1e1d1b;           /* grafite — texto principal */
+  --c-ink-soft: #4a463f;      /* 7.5:1 sobre --c-paper */
+  --c-red: #c8102e;           /* vermelho-aranha — 5.6:1 sobre --c-paper */
+  --c-yellow: #f2b705;        /* amarelo-pista — só decorativo, nunca texto */
+  --c-postit: #f7e48b;
+  --c-light: rgba(255, 236, 179, 0.55); /* luz da luminária */
+  --c-shadow: rgba(30, 29, 27, 0.28);
+  --c-scrim: rgba(18, 17, 16, 0.78);    /* sala escurecida */
+
+  /* — Lado A / Lado B (risografia) — */
+  --c-riso-paper: #f4f0e6;
+  --c-riso-red: #ff3b2f;      /* só texto grande / decorativo */
+  --c-riso-red-text: #c4170c; /* texto pequeno (5.5:1) */
+  --c-riso-blue: #2b4bff;     /* 5.9:1 sobre riso-paper */
+  --c-vinyl: #151413;
+
+  /* — Arquibancada — */
+  --c-capri: #0b3d91;        /* azul Caprichoso — branco sobre ele: 10:1 */
+  --c-capri-deep: #072a66;
+  --c-flu-grena: #7a1f3d;    /* branco sobre ele: 10:1 */
+  --c-flu-verde: #00613c;    /* branco sobre ele: 7:1 */
+  --c-white: #ffffff;
+
+  /* — Prontuário (Rorschach) — */
+  --c-manila: #d9c49a;
+  --c-chart: #f7f5ef;
+  --c-bic: #1f3a93;
+  --c-stamp: #b3261e;
+
+  /* — Tipografia — */
+  --f-display: var(--font-instrument), "Times New Roman", serif;
+  --f-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --f-hand: var(--font-reenie), "Comic Sans MS", cursive;
+  --f-riso: var(--font-archivo), "Arial Black", sans-serif;
+
+  --t-xs: 0.75rem;
+  --t-sm: 0.875rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.75rem;
+  --t-2xl: 2.5rem;
+  --t-3xl: clamp(2.75rem, 6vw, 5rem);
+  --t-hand: 1.6rem;
+
+  /* — Espaço — */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+
+  /* — Forma e profundidade — */
+  --r-sm: 2px;
+  --r-md: 6px;
+  --r-lg: 14px;
+  --r-round: 999px;
+  --sh-rest: 0 1px 1px var(--c-shadow), 0 6px 14px -6px var(--c-shadow);
+  --sh-lift: 0 2px 3px var(--c-shadow), 0 24px 40px -12px var(--c-shadow);
+  --focus: 0 0 0 3px var(--c-paper), 0 0 0 6px var(--c-red);
+
+  /* — Movimento — */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 160ms;
+  --dur-med: 420ms;
+
+  /* — Breakpoints (referência; usados nos @media) —
+     mobile < 768px | tablet 768–1099px | desktop ≥ 1100px */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--c-desk);
+  color: var(--c-ink);
+  font-family: var(--f-mono);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+  border-radius: var(--r-sm);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s-4);
+  top: -100px;
+  z-index: 1000;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  padding: var(--s-2) var(--s-4);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--s-4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
