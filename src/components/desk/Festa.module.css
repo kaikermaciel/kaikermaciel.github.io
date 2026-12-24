@@ -1,0 +1,297 @@
+/* ---------- Cena: por cima da mesa, atrás dos objetos (z 10+) e do cabeçalho (z 5) ---------- */
+.cena {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  pointer-events: none;
+  animation: aparecer 600ms var(--ease-out) both;
+}
+
+.cena [data-cor="red"],
+.cena [data-cor="0"] {
+  --cor: var(--c-red);
+}
+.cena [data-cor="yellow"],
+.cena [data-cor="1"] {
+  --cor: var(--c-yellow);
+}
+.cena [data-cor="green"],
+.cena [data-cor="2"] {
+  --cor: var(--c-festa-verde);
+}
+.cena [data-cor="white"] {
+  --cor: var(--c-white);
+}
+.cena [data-cor="blue"],
+.cena [data-cor="3"] {
+  --cor: var(--c-capri);
+}
+.cena [data-cor="postit"],
+.cena [data-cor="4"] {
+  --cor: var(--c-postit);
+}
+
+/* ---------- Varal ---------- */
+.varal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.fio {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.luz {
+  position: absolute;
+  width: 10px;
+  height: 15px;
+  margin: 2px 0 0 -5px;
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  background: var(--cor);
+  box-shadow: 0 0 10px 3px color-mix(in srgb, var(--cor) 55%, transparent);
+  animation: piscar 1.6s ease-in-out infinite alternate;
+}
+
+/* soquete */
+.luz::before {
+  content: "";
+  position: absolute;
+  top: -4px;
+  left: 2px;
+  width: 6px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--c-ink-soft);
+}
+
+.bandeirinha {
+  position: absolute;
+  width: 22px;
+  height: 26px;
+  margin-left: -11px;
+  background: var(--cor);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  animation: balancar 3.2s ease-in-out infinite alternate;
+}
+
+@media (max-width: 767px) {
+  .luz[data-par],
+  .bandeirinha[data-par] {
+    display: none;
+  }
+}
+
+/* ---------- Halloween ---------- */
+.aranha {
+  position: absolute;
+  top: 28px;
+  left: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: descer 4s ease-in-out infinite alternate;
+}
+
+.aranhaFio {
+  width: 1px;
+  height: 70px;
+  background: var(--c-ink);
+}
+
+.aranhaCorpo {
+  width: 30px;
+  margin-top: -6px;
+}
+
+@media (min-width: 768px) {
+  .aranha {
+    left: 46px;
+  }
+
+  .aranhaFio {
+    height: 96px;
+  }
+}
+
+.morcego1,
+.morcego2,
+.morcego3 {
+  position: absolute;
+  animation: voar 0.5s ease-in-out infinite alternate;
+}
+
+.morcego1 {
+  top: 168px;
+  right: 18px;
+  width: 44px;
+}
+
+.morcego2 {
+  top: 210px;
+  right: 74px;
+  width: 30px;
+  animation-delay: 0.2s;
+}
+
+.morcego3 {
+  top: 232px;
+  right: 30px;
+  width: 24px;
+  animation-delay: 0.35s;
+}
+
+@media (min-width: 768px) {
+  .morcego1 {
+    top: 13%;
+    right: 5%;
+  }
+
+  .morcego2 {
+    top: 18%;
+    right: 9.5%;
+  }
+
+  .morcego3 {
+    top: 21%;
+    right: 3%;
+  }
+}
+
+/* ---------- Aniversário ---------- */
+.confete {
+  position: absolute;
+  inset: 0;
+}
+
+.papel {
+  position: absolute;
+  width: 9px;
+  height: 4px;
+  border-radius: 1px;
+  background: var(--cor);
+  opacity: 0.9;
+}
+
+.papel[data-redondo] {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+/* ---------- Recado ---------- */
+.recado {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: var(--s-3) 0 0;
+  font-family: var(--f-hand);
+  font-size: var(--t-xl); /* texto grande: contraste mínimo 3:1 */
+  line-height: 1;
+  color: var(--c-red);
+  transform: rotate(2deg);
+  animation: aparecer 600ms var(--ease-out) both;
+}
+
+.recado[data-festa="natal"] {
+  color: var(--c-flu-verde);
+}
+
+.recado[data-festa="halloween"] {
+  color: var(--c-bruxa);
+}
+
+.recadoAbobora {
+  flex-shrink: 0;
+  width: 34px;
+}
+
+@media (min-width: 768px) {
+  .recado {
+    position: absolute;
+    top: 64px; /* abaixo do varal, que cai até uns 60px do topo */
+    left: calc(100% + var(--s-5));
+    width: max-content;
+    max-width: 180px;
+    margin: 0;
+  }
+}
+
+/* ---------- Chapéu no crachá ---------- */
+.chapeu {
+  position: absolute;
+  left: 50%;
+  bottom: 62%;
+  z-index: 1;
+  width: 74%;
+  translate: -50% 0;
+  rotate: -10deg;
+  filter: drop-shadow(0 2px 1px var(--c-shadow));
+  pointer-events: none;
+}
+
+.chapeu[data-festa="halloween"] {
+  width: 86%;
+  rotate: 8deg;
+}
+
+.chapeu[data-festa="aniversario"] {
+  width: 72%;
+  rotate: 12deg;
+  bottom: 64%;
+}
+
+/* ---------- Movimento ---------- */
+@keyframes aparecer {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes piscar {
+  to {
+    opacity: 0.45;
+    box-shadow: none;
+  }
+}
+
+@keyframes balancar {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 5deg;
+  }
+}
+
+@keyframes descer {
+  to {
+    translate: 0 14px;
+  }
+}
+
+@keyframes voar {
+  to {
+    transform: scaleY(0.6) translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cena,
+  .recado,
+  .luz,
+  .bandeirinha,
+  .aranha,
+  .morcego1,
+  .morcego2,
+  .morcego3 {
+    animation: none;
+  }
+}

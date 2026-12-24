@@ -38,6 +38,12 @@
   --c-bic: #1f3a93;
   --c-stamp: #b3261e;
 
+  /* — Festas (decoração de datas comemorativas; só decorativo, nunca texto pequeno) — */
+  --c-abobora: #e8730c;
+  --c-abobora-escura: #c25a06;
+  --c-bruxa: #4b2a6b;         /* texto grande sobre a mesa: 7:1 */
+  --c-festa-verde: #3fae4f;   /* luzinha verde */
+
   /* — Tipografia — */
   --f-display: var(--font-instrument), "Times New Roman", serif;
   --f-mono: var(--font-jetbrains), ui-monospace, monospace;

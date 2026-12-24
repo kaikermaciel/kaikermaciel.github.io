@@ -32,6 +32,13 @@ export interface DeskItemProps {
   revealsUnderLamp?: boolean;
   getLampRect?: () => DOMRect | null;
   registerEl?: (id: string, el: HTMLElement | null) => void;
+  /**
+   * Controles próprios (links, por exemplo) que ficam por cima do objeto e se movem com ele.
+   * Um link não pode ficar dentro de um <button>; com extras, o objeto vira uma moldura
+   * arrastável com o botão e os extras lado a lado dentro dela. Passe a prop sempre que o
+   * objeto puder ter extras, mesmo quando estiverem ocultos (`false`).
+   */
+  extras?: ReactNode;
   children: ReactNode;
 }
 
@@ -60,13 +67,14 @@ export function DeskItem({
   revealsUnderLamp = false,
   getLampRect,
   registerEl,
+  extras,
   children,
 }: DeskItemProps) {
   const reduce = useReducedMotion();
   const hintId = useId();
   const mx = useMotionValue(0);
   const my = useMotionValue(0);
-  const elRef = useRef<HTMLButtonElement | null>(null);
+  const elRef = useRef<HTMLElement | null>(null);
   const dragged = useRef(false);
   const [dragging, setDragging] = useState(false);
   /** Onde a pasta estava antes de deslizar até a luz (para voltar depois). */
@@ -85,7 +93,7 @@ export function DeskItem({
   }, [aberto, mx, my]);
 
   const setRef = useCallback(
-    (el: HTMLButtonElement | null) => {
+    (el: HTMLElement | null) => {
       elRef.current = el;
       registerEl?.(id, el);
     },
@@ -130,47 +138,87 @@ export function DeskItem({
     rotate,
   } as unknown as CSSProperties;
 
+  const onClick = () => {
+    if (dragged.current) return; // foi um arrasto, não um clique
+    activate();
+  };
+
+  // Arrastar, flutuar e posicionar: no botão, ou na moldura quando há extras.
+  const motionProps = {
+    ref: setRef,
+    className: styles.item,
+    "data-dragging": dragging || undefined,
+    style,
+    drag: dragEnabled,
+    dragConstraints: constraintsRef,
+    dragElastic: 0.12,
+    dragTransition: { power: 0.25, timeConstant: 220, bounceStiffness: 260, bounceDamping: 18 },
+    whileHover: reduce ? undefined : { y: -4, rotate: rotate * 0.6 },
+    whileDrag: { scale: 1.05, rotate: 0, cursor: "grabbing" },
+    onPointerDown: () => {
+      dragged.current = false;
+      onFront(id);
+    },
+    onDragStart: () => {
+      dragged.current = true;
+      voltarPara.current = null; // a pessoa pegou a pasta: ela decide onde fica
+      setDragging(true);
+    },
+    onDragEnd: () => {
+      setDragging(false);
+      const el = elRef.current;
+      const lamp = getLampRect?.();
+      if (revealsUnderLamp && el && lamp && centerInside(el, lamp)) onActivate();
+    },
+  };
+
+  const hintEl = hint && (
+    <span id={hintId} className="sr-only">
+      {hint}
+    </span>
+  );
+
+  // Basta passar a prop (mesmo vazia, como `false`) para a estrutura ficar estável:
+  // trocar de button para moldura no meio do uso recriaria o objeto, perdendo foco e animação.
+  if (extras !== undefined) {
+    return (
+      <motion.div {...motionProps}>
+        <button
+          type="button"
+          aria-label={label}
+          aria-describedby={hint ? hintId : undefined}
+          className={styles.hit}
+          onClick={onClick}
+        >
+          {children}
+          {hintEl}
+        </button>
+        <div
+          className={styles.extras}
+          onClickCapture={(e) => {
+            // soltar o objeto em cima de um link não abre o link
+            if (dragged.current) {
+              e.preventDefault();
+              e.stopPropagation();
+            }
+          }}
+        >
+          {extras}
+        </div>
+      </motion.div>
+    );
+  }
+
   return (
     <motion.button
-      ref={setRef}
+      {...motionProps}
       type="button"
       aria-label={label}
       aria-describedby={hint ? hintId : undefined}
-      className={styles.item}
-      data-dragging={dragging || undefined}
-      style={style}
-      drag={dragEnabled}
-      dragConstraints={constraintsRef}
-      dragElastic={0.12}
-      dragTransition={{ power: 0.25, timeConstant: 220, bounceStiffness: 260, bounceDamping: 18 }}
-      whileHover={reduce ? undefined : { y: -4, rotate: rotate * 0.6 }}
-      whileDrag={{ scale: 1.05, rotate: 0, cursor: "grabbing" }}
-      onPointerDown={() => {
-        dragged.current = false;
-        onFront(id);
-      }}
-      onDragStart={() => {
-        dragged.current = true;
-        voltarPara.current = null; // a pessoa pegou a pasta: ela decide onde fica
-        setDragging(true);
-      }}
-      onDragEnd={() => {
-        setDragging(false);
-        const el = elRef.current;
-        const lamp = getLampRect?.();
-        if (revealsUnderLamp && el && lamp && centerInside(el, lamp)) onActivate();
-      }}
-      onClick={() => {
-        if (dragged.current) return; // foi um arrasto, não um clique
-        activate();
-      }}
+      onClick={onClick}
     >
       {children}
-      {hint && (
-        <span id={hintId} className="sr-only">
-          {hint}
-        </span>
-      )}
+      {hintEl}
     </motion.button>
   );
 }

@@ -31,3 +31,25 @@
     touch-action: none;
   }
 }
+
+/* Com extras: o botão preenche a moldura e os extras ficam por cima dele. */
+.hit {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  text-align: inherit;
+  cursor: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.extras {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.extras :is(a, button) {
+  pointer-events: auto;
+}

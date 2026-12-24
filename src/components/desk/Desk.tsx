@@ -2,8 +2,9 @@
 
 import { MotionConfig } from "framer-motion";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { fotos } from "@/content/midia";
+import { festaDaUrl, festaDoDia, type Festa } from "@/content/festas";
 import { perfil } from "@/content/perfil";
 import { artigo, projetos, secundarios, type ProjetoId } from "@/content/projetos";
 import { Dialog } from "@/components/ui/Dialog";
@@ -15,6 +16,7 @@ import { Rorschach, type Leitura } from "@/components/panels/Rorschach";
 import { DeskItem } from "./DeskItem";
 import {
   Badge,
+  BadgeLinks,
   Cachecol,
   Cassette,
   Controller,
@@ -25,6 +27,7 @@ import {
   PolaroidStack,
   Sticker95,
 } from "./Objects";
+import { FestaCena, FestaRecado } from "./Festa";
 import { Teia, TeiaIcon } from "./Teia";
 import s from "./Desk.module.css";
 
@@ -57,6 +60,15 @@ const LAYOUT = {
 
 type ItemId = keyof typeof LAYOUT;
 
+// Data comemorativa: lida no navegador de quem visita (o site é estático; no build a data
+// ficaria congelada). No HTML gerado não há festa; ela aparece assim que a página hidrata.
+const semAssinatura = () => () => {};
+const semFestaNoServidor = (): Festa | null => null;
+const festaNoNavegador = (): Festa | null => {
+  const daUrl = festaDaUrl(window.location.search);
+  return daUrl === undefined ? festaDoDia() : daUrl;
+};
+
 const TONS = ["a", "b", "c"] as const;
 
 export function Desk() {
@@ -73,6 +85,7 @@ export function Desk() {
   const [teia, setTeia] = useState(false);
   const [lit, setLit] = useState(false);
   const [canDrag, setCanDrag] = useState(false);
+  const festa = useSyncExternalStore(semAssinatura, festaNoNavegador, semFestaNoServidor);
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -185,7 +198,10 @@ export function Desk() {
               <br />
               sério.
             </p>
+            {festa && <FestaRecado festa={festa} />}
           </header>
+
+          {festa && <FestaCena festa={festa} />}
 
           <nav className={s.nav} aria-label="Atalhos">
             <Link href="/direto" className={s.direto}>
@@ -279,8 +295,15 @@ export function Desk() {
             <li className={s.li}>
               <DeskItem
                 {...common("cracha")}
-                hint={cracha ? "Crachá virado. Pressione Enter para desvirar." : "Crachá. Pressione Enter para virar."}
+                hint={
+                  cracha
+                    ? "Crachá virado: no verso, links para LinkedIn, GitHub e e-mail. Pressione Enter para desvirar."
+                    : "Crachá. Pressione Enter para virar e ver os contatos."
+                }
                 onActivate={() => setCracha((v) => !v)}
+                extras={
+                  cracha && <BadgeLinks linkedin={perfil.linkedin} github={perfil.github} email={perfil.email} />
+                }
               >
                 <Badge
                   flipped={cracha}
@@ -288,6 +311,7 @@ export function Desk() {
                   cargo={perfil.cargo}
                   empresa={perfil.empresa}
                   atuacao={perfil.atuacao}
+                  festa={festa}
                 />
               </DeskItem>
             </li>

@@ -495,14 +495,16 @@
 .badgeBack {
   transform: rotateY(180deg);
   gap: 1px;
-  padding: 8% 7%;
+  /* embaixo fica o espaço dos contatos (BadgeLinks, por cima do crachá) */
+  padding: 8% 7% 24%;
   font-size: 0.625rem;
   line-height: 1.2;
 }
 
 .badgeBackTitle {
   font-family: var(--f-hand);
-  font-size: var(--t-md);
+  font-size: 0.875rem; /* cabe numa linha mesmo no crachá mínimo (150px), sobrando espaço para os contatos */
+  white-space: nowrap;
   line-height: 1;
   color: var(--c-red);
   margin-bottom: 2px;
@@ -511,6 +513,71 @@
 .badgeItem::before {
   content: "→ ";
   color: var(--c-red);
+}
+
+/* contatos no verso: alinhados ao rodapé do crachá virado */
+.badgeLinks {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  bottom: 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  border-top: 1px dashed var(--c-paper-old);
+  padding-top: 4px;
+  animation: badgeLinksIn 250ms var(--ease-out) 380ms both; /* aparece depois do giro */
+}
+
+.badgeLinksTitle {
+  font-family: var(--f-hand);
+  font-size: var(--t-md);
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--c-red);
+}
+
+.badgeLinksRow {
+  display: flex;
+  gap: 4px;
+}
+
+.badgeLinksRow a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--c-ink);
+  color: var(--c-paper);
+  font-family: var(--f-mono);
+  font-weight: 800;
+  font-size: 0.6875rem;
+  line-height: 1;
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.badgeLinksRow a:hover {
+  background: var(--c-red);
+  transform: rotate(-8deg);
+}
+
+@keyframes badgeLinksIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badgeLinks {
+    animation: none;
+  }
 }
 
 /* ---------- Controle ---------- */

@@ -1,5 +1,7 @@
 import Image from "next/image";
+import type { Festa } from "@/content/festas";
 import type { Foto } from "@/content/midia";
+import { Chapeu } from "./Festa";
 import { Estrela } from "@/components/panels/Arquibancada";
 import s from "./Objects.module.css";
 
@@ -126,12 +128,15 @@ export function Badge({
   cargo,
   empresa,
   atuacao,
+  festa,
 }: {
   flipped: boolean;
   nome: string;
   cargo: string;
   empresa: string;
   atuacao: readonly string[];
+  /** Data comemorativa: põe um chapéu na foto. */
+  festa?: Festa | null;
 }) {
   return (
     <span className={s.badgeWrap}>
@@ -141,6 +146,7 @@ export function Badge({
           <span className={s.badgeCo}>{empresa}</span>
           <span className={s.badgePhoto}>
             <Image src="/kaike-avatar.png" alt="" fill sizes="96px" />
+            {festa && <Chapeu festa={festa} />}
           </span>
           <span className={s.badgeName}>{nome}</span>
           <span className={s.badgeRole}>{cargo}</span>
@@ -156,6 +162,28 @@ export function Badge({
             </span>
           ))}
         </span>
+      </span>
+    </span>
+  );
+}
+
+/* Contatos no verso do crachá. Ficam fora do botão do crachá (link não pode ficar dentro de botão). */
+export function BadgeLinks({ linkedin, github, email }: { linkedin: string; github: string; email: string }) {
+  return (
+    <span className={s.badgeLinks}>
+      <span className={s.badgeLinksTitle} aria-hidden="true">
+        me acha:
+      </span>
+      <span className={s.badgeLinksRow}>
+        <a href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (abre em nova aba)" title="LinkedIn">
+          in
+        </a>
+        <a href={github} target="_blank" rel="noopener noreferrer" aria-label="GitHub (abre em nova aba)" title="GitHub">
+          gh
+        </a>
+        <a href={`mailto:${email}`} aria-label={`E-mail: ${email}`} title={email}>
+          @
+        </a>
       </span>
     </span>
   );
